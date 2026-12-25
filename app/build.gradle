@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.chargeme.overlay'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.chargeme.overlay"
+        minSdk 26
+        targetSdk 34
+        versionCode 100
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Uses debug keystore by default if no custom keystore is provided,
+            // so `assembleRelease` produces an installable signed APK out of the box.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
