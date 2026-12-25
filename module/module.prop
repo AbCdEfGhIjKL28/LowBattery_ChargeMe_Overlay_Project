@@ -1,0 +1,7 @@
+id=low_battery_charge_me_overlay
+name=该充电啦 (低电量透明悬浮贴纸)
+version=v2.0.0
+versionCode=200
+author=Gemini
+description=电量低于 30% 时在屏幕右下角自动滑出透明萌娘悬浮贴纸（完全穿透点击，不挡操作、非通知非全屏），插电后自动滑落隐藏。兼容 Magisk / KernelSU / APatch。
+actionIcon=assets/avatar_icon.png
