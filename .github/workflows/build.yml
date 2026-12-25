@@ -1,0 +1,40 @@
+name: Build Flashable Overlay Root Module
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Overlay Helper APK
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Package Flashable Magisk/KernelSU/APatch Module ZIP
+        run: |
+          mkdir -p module/app
+          cp app/build/outputs/apk/release/app-release.apk module/app/ChargeMeOverlay.apk
+          cd module
+          zip -r9 ../LowBattery_ChargeMe_Overlay_v2.0.zip .
+
+      - name: Upload Flashable Module ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: LowBattery_ChargeMe_Overlay_v2.0
+          path: LowBattery_ChargeMe_Overlay_v2.0.zip
